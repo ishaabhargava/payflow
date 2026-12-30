@@ -6,6 +6,7 @@ const prisma = require('./lib/prisma');
 const errorHandler = require('./middleware/errorHandler');
 const authRoutes = require('./routes/auth');
 const walletRoutes = require('./routes/wallet');
+const transferRoutes = require('./routes/transfers');
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.get('/health', async (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/wallet', walletRoutes);
+app.use('/api/transfers', transferRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Route not found' } });
